@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier l'article - Admin{% endblock %}
+
+{% block body %}
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ path('app_admin_dashboard') }}">Admin</a></li>
+        <li class="breadcrumb-item"><a href="{{ path('app_post_admin_index') }}">Articles</a></li>
+        <li class="breadcrumb-item active">Modifier</li>
+    </ol>
+</nav>
+
+<header class="mb-4">
+    <h1 style="font-size: 2.5rem; font-weight: 300; color: #000000; letter-spacing: -0.02em;">Modifier l'article</h1>
+</header>
+
+<section>
+    <div style="background: #ffffff; border: 1px solid #e5e5e5; padding: 3rem;">
+        {{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+        <div style="display: grid; gap: 1.5rem;">
+            {{ form_row(form.title) }}
+            {{ form_row(form.content) }}
+            {{ form_row(form.category) }}
+            <div>
+                {% if post.picture %}
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 400; color: #000000; font-size: 0.875rem;">Image actuelle</label>
+                        {% if post.picture starts with 'http' %}
+                            <img src="{{ post.picture }}" alt="Image de l'article" style="max-width: 300px; max-height: 200px; object-fit: cover; border: 1px solid #e5e5e5;">
+                        {% else %}
+                            <img src="{{ post.picture }}" alt="Image de l'article" style="max-width: 300px; max-height: 200px; object-fit: cover; border: 1px solid #e5e5e5;">
+                        {% endif %}
+                    </div>
+                {% endif %}
+                {{ form_label(form.pictureFile) }}
+                {{ form_widget(form.pictureFile) }}
+                {{ form_errors(form.pictureFile) }}
+                <small style="color: #8b8b8b; font-size: 0.75rem; margin-top: 0.25rem; display: block;">Formats acceptés : JPEG, PNG, GIF, WebP (max 10Mo). Laissez vide pour conserver l'image actuelle.</small>
+            </div>
+        </div>
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a href="{{ path('app_post_admin_index') }}" class="btn btn-secondary">Annuler</a>
+        </div>
+        {{ form_end(form) }}
+    </div>
+</section>
+{% endblock %}

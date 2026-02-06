@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - abdelhadi Blog{% endblock %}
+
+{% block body %}
+<!-- Hero Section minimaliste -->
+<section class="mb-5 fade-in">
+    <div class="responsive-padding" style="background: #ffffff; border: 1px solid #e5e5e5; padding: 6rem 2rem; text-align: center; margin-bottom: 4rem;">
+        <h1 style="font-size: 3rem; font-weight: 300; margin-bottom: 1.5rem; color: #000000; letter-spacing: -0.03em;">
+            Bienvenue sur abdelhadi Blog
+        </h1>
+        <p style="font-size: 1.125rem; color: #4a4a4a; max-width: 600px; margin: 0 auto; line-height: 1.7; font-weight: 300;">
+            Découvrez nos derniers articles et partagez vos pensées avec notre communauté
+        </p>
+    </div>
+</section>
+
+<!-- Articles Grid -->
+{% if posts|length > 0 %}
+    <section>
+        <div class="row g-4">
+            {% for post in posts %}
+                <div class="col-md-6 col-lg-4">
+                    <article class="article-card">
+                        {% if post.picture %}
+                            <img src="{{ post.picture }}" alt="{{ post.title }}" class="article-image">
+                        {% else %}
+                            <div class="article-image" style="display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-journal-text" style="font-size: 4rem; color: rgba(255,255,255,0.5);"></i>
+                            </div>
+                        {% endif %}
+                        <div class="article-body">
+                            <div class="article-meta">
+                                {% if post.category %}
+                                    <span class="badge badge-secondary">{{ post.category.name }}</span>
+                                {% endif %}
+                                <span class="badge badge-primary">
+                                    <i class="bi bi-calendar3"></i> {{ (post.publishedAt ?? post.createdAt)|date('d/m/Y') }}
+                                </span>
+                            </div>
+                            <h3 class="article-title">{{ post.title }}</h3>
+                            <p class="article-excerpt">
+                                {{ post.content|length > 120 ? post.content|slice(0, 120) ~ '...' : post.content }}
+                            </p>
+                            <a href="{{ path('app_post_show', {'id': post.id}) }}" class="btn btn-primary" style="align-self: flex-start;">
+                                Lire l'article <i class="bi bi-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+{% else %}
+    <section>
+        <div style="background: white; border-radius: 1rem; padding: 4rem 2rem; text-align: center; border: 1px solid #e2e8f0;">
+            <i class="bi bi-journal-x" style="font-size: 4rem; color: #cbd5e0; margin-bottom: 1rem;"></i>
+            <h3 style="color: #4a5568; margin-bottom: 0.5rem;">Aucun article pour le moment</h3>
+            <p style="color: #718096;">Il n'y a pas encore d'articles publiés sur le blog.</p>
+        </div>
+    </section>
+{% endif %}
+{% endblock %}

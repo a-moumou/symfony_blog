@@ -1,0 +1,99 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des articles - Admin{% endblock %}
+
+{% block body %}
+<header class="mb-5 fade-in" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+    <div>
+        <h1 style="font-size: 2.5rem; font-weight: 300; margin-bottom: 0.75rem; color: #000000; letter-spacing: -0.02em;">Articles</h1>
+        <p style="color: #4a4a4a; font-size: 1rem; font-weight: 300;">Gestion de tous les articles</p>
+    </div>
+    <a href="{{ path('app_post_admin_new') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-2"></i>Nouvel article
+    </a>
+</header>
+
+{% if posts|length > 0 %}
+    <section>
+        <div class="table-wrapper">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Titre</th>
+                        <th>Catégorie</th>
+                        <th>Auteur</th>
+                        <th>Publié le</th>
+                        <th>Statut</th>
+                        <th style="text-align: right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for post in posts %}
+                        <tr>
+                            <td style="font-weight: 400; color: #000000;">#{{ post.id }}</td>
+                            <td style="font-weight: 500;">{{ post.title }}</td>
+                            <td>
+                                {% if post.category %}
+                                    <span class="badge badge-secondary">{{ post.category.name }}</span>
+                                {% else %}
+                                    <span style="color: #cbd5e0;">—</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ post.author ? post.author.getDisplayName() : '—' }}</td>
+                            <td style="color: #718096;">{{ (post.publishedAt ?? post.createdAt)|date('d/m/Y H:i') }}</td>
+                            <td>
+                                {% if post.isPublished %}
+                                    <span class="badge badge-success">Publié</span>
+                                {% else %}
+                                    <span class="badge badge-warning">Brouillon</span>
+                                {% endif %}
+                            </td>
+                            <td style="text-align: right;">
+                                <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                                    {% if not post.isPublished %}
+                                        <form method="post" action="{{ path('app_post_admin_toggle_publish', {'id': post.id}) }}" style="display: inline;">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('toggle_publish' ~ post.id) }}">
+                                            <button type="submit" class="btn btn-success" style="padding: 0.375rem 0.75rem; font-size: 0.875rem;" title="Publier l'article">
+                                                <i class="bi bi-check-circle"></i>
+                                            </button>
+                                        </form>
+                                    {% else %}
+                                        <form method="post" action="{{ path('app_post_admin_toggle_publish', {'id': post.id}) }}" style="display: inline;">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('toggle_publish' ~ post.id) }}">
+                                            <button type="submit" class="btn btn-secondary" style="padding: 0.375rem 0.75rem; font-size: 0.875rem;" title="Dépublier l'article">
+                                                <i class="bi bi-x-circle"></i>
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                    <a href="{{ path('app_post_show', {'id': post.id}) }}" class="btn" style="background: #ffffff; color: #000000; border: 1px solid #e5e5e5; padding: 0.375rem 0.75rem; font-size: 0.875rem;" title="Voir l'article">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="{{ path('app_post_admin_edit', {'id': post.id}) }}" class="btn btn-secondary" style="padding: 0.375rem 0.75rem; font-size: 0.875rem;" title="Modifier l'article">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <form method="post" action="{{ path('app_post_admin_delete', {'id': post.id}) }}" onsubmit="return confirm('Supprimer cet article ?');" style="display: inline;">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ post.id) }}">
+                                        <button type="submit" class="btn btn-danger" style="padding: 0.375rem 0.75rem; font-size: 0.875rem;" title="Supprimer l'article">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% else %}
+    <section>
+        <div style="background: #ffffff; padding: 4rem 2rem; text-align: center; border: 1px solid #e5e5e5;">
+            <i class="bi bi-journal-x" style="font-size: 4rem; color: #8b8b8b; margin-bottom: 1rem;"></i>
+            <h3 style="color: var(--text-primary); margin-bottom: 0.5rem; font-weight: 600;">Aucun article</h3>
+            <p style="color: #718096; margin-bottom: 1.5rem;">Aucun article pour le moment.</p>
+            <a href="{{ path('app_post_admin_new') }}" class="btn btn-primary">Créer un article</a>
+        </div>
+    </section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvel Article - abdelhadi Blog{% endblock %}
+
+{% block body %}
+<div class="row">
+    <div class="col-12">
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ path('app_home') }}"><i class="bi bi-house-door me-1"></i>Accueil</a></li>
+                <li class="breadcrumb-item"><a href="{{ path('app_post_index') }}">Articles</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Nouvel Article</li>
+            </ol>
+        </nav>
+
+        <div class="card shadow-lg border-0">
+            <div class="card-header text-white">
+                <h1 class="mb-0">
+                    <i class="bi bi-plus-circle me-2"></i>Créer un nouvel article
+                </h1>
+            </div>
+            <div class="card-body p-5">
+                {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': true}}) }}
+                    <div class="mb-4">
+                        {{ form_label(form.title, null, {'label_attr': {'class': 'form-label fw-bold mb-3'}}) }}
+                        {{ form_widget(form.title, {'attr': {'placeholder': 'Entrez le titre de votre article...'}}) }}
+                        {{ form_errors(form.title) }}
+                    </div>
+
+                    <div class="mb-4">
+                        {{ form_label(form.content, null, {'label_attr': {'class': 'form-label fw-bold mb-3'}}) }}
+                        {{ form_widget(form.content, {'attr': {'placeholder': 'Rédigez le contenu de votre article...'}}) }}
+                        {{ form_errors(form.content) }}
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle me-2"></i>Créer l'article
+                        </button>
+                        <a href="{{ path('app_post_index') }}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle me-2"></i>Annuler
+                        </a>
+                    </div>
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

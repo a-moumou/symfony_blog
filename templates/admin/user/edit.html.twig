@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier l'utilisateur - Admin{% endblock %}
+
+{% block body %}
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ path('app_admin_dashboard') }}">Admin</a></li>
+        <li class="breadcrumb-item"><a href="{{ path('app_user_admin_index') }}">Utilisateurs</a></li>
+        <li class="breadcrumb-item active">{{ user.getDisplayName() }}</li>
+    </ol>
+</nav>
+
+<header class="mb-4">
+    <h1 style="font-size: 2.5rem; font-weight: 300; color: #000000; letter-spacing: -0.02em;">Modifier l'utilisateur</h1>
+</header>
+
+<section>
+    <div style="background: #ffffff; border: 1px solid #e5e5e5; padding: 3rem;">
+        {{ form_start(form) }}
+        <div style="display: grid; gap: 1.5rem;">
+            <div>
+                {{ form_label(form.email) }}
+                {{ form_widget(form.email) }}
+                {{ form_errors(form.email) }}
+            </div>
+            <div>
+                {{ form_label(form.firstName) }}
+                {{ form_widget(form.firstName) }}
+                {{ form_errors(form.firstName) }}
+            </div>
+            <div>
+                {{ form_label(form.lastName) }}
+                {{ form_widget(form.lastName) }}
+                {{ form_errors(form.lastName) }}
+            </div>
+            <div>
+                <label style="font-weight: 400; color: #000000; margin-bottom: 0.5rem; font-size: 0.875rem; letter-spacing: -0.01em; display: block;">Rôles</label>
+                <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.5rem;">
+                    {% for role in form.roles %}
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            {{ form_widget(role) }}
+                            {{ form_label(role) }}
+                        </div>
+                    {% endfor %}
+                </div>
+                {{ form_errors(form.roles) }}
+            </div>
+            <div>
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
+                    {{ form_widget(form.isActive) }}
+                    {{ form_label(form.isActive) }}
+                </div>
+                {{ form_errors(form.isActive) }}
+            </div>
+        </div>
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a href="{{ path('app_user_admin_index') }}" class="btn btn-secondary">Annuler</a>
+        </div>
+        {{ form_end(form) }}
+    </div>
+</section>
+{% endblock %}

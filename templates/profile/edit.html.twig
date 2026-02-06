@@ -1,0 +1,89 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon profil - abdelhadi Blog{% endblock %}
+
+{% block body %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <header class="mb-5 fade-in">
+        <h1 style="font-size: 2.5rem; font-weight: 300; margin-bottom: 0.75rem; color: #000000; letter-spacing: -0.02em;">Mon profil</h1>
+        <p style="color: #4a4a4a; font-size: 1rem; font-weight: 300;">Modifier vos informations personnelles</p>
+    </header>
+
+    <section class="fade-in">
+        <div style="background: #ffffff; border: 1px solid #e5e5e5; padding: 3rem;">
+            <!-- Photo de profil et informations -->
+            <div style="display: flex; gap: 3rem; margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid #e5e5e5;">
+                <div>
+                    {% if app.user.profilePicture %}
+                        {% if app.user.profilePicture starts with 'http' %}
+                            <img src="{{ app.user.profilePicture }}" alt="Photo de profil" style="width: 150px; height: 150px; object-fit: cover; border: 1px solid #e5e5e5;">
+                        {% else %}
+                            <img src="{{ app.user.profilePicture }}" alt="Photo de profil" style="width: 150px; height: 150px; object-fit: cover; border: 1px solid #e5e5e5;">
+                        {% endif %}
+                    {% else %}
+                        <div style="width: 150px; height: 150px; background: #f5f5f5; border: 1px solid #e5e5e5; display: flex; align-items: center; justify-content: center; color: #8b8b8b; font-size: 3rem;">
+                            <i class="bi bi-person"></i>
+                        </div>
+                    {% endif %}
+                </div>
+                <div style="flex: 1;">
+                    <h2 style="font-size: 1.5rem; font-weight: 300; margin-bottom: 1rem; color: #000000; letter-spacing: -0.01em;">
+                        {{ app.user.getDisplayName() }}
+                    </h2>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                        <div>
+                            <span style="color: #8b8b8b; font-size: 0.875rem; font-weight: 300;">Email</span>
+                            <p style="margin: 0.25rem 0 0 0; color: #000000; font-weight: 300;">{{ app.user.userIdentifier }}</p>
+                        </div>
+                        <div>
+                            <span style="color: #8b8b8b; font-size: 0.875rem; font-weight: 300;">Membre depuis</span>
+                            <p style="margin: 0.25rem 0 0 0; color: #000000; font-weight: 300;">{{ app.user.createdAt|date('d/m/Y') }}</p>
+                        </div>
+                        <div style="display: flex; gap: 2rem; margin-top: 0.5rem;">
+                            <div>
+                                <span style="color: #8b8b8b; font-size: 0.875rem; font-weight: 300;">Articles</span>
+                                <p style="margin: 0.25rem 0 0 0; color: #000000; font-weight: 300; font-size: 1.25rem;">{{ app.user.posts|length }}</p>
+                            </div>
+                            <div>
+                                <span style="color: #8b8b8b; font-size: 0.875rem; font-weight: 300;">Commentaires</span>
+                                <p style="margin: 0.25rem 0 0 0; color: #000000; font-weight: 300; font-size: 1.25rem;">{{ app.user.comments|length }}</p>
+                            </div>
+                        </div>
+                        {% if 'ROLE_ADMIN' in app.user.roles %}
+                            <div style="margin-top: 0.5rem;">
+                                <span class="badge badge-primary">Administrateur</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Formulaire de modification -->
+            {{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+            <h3 style="font-size: 1.25rem; font-weight: 300; margin-bottom: 1.5rem; color: #000000; letter-spacing: -0.01em;">Modifier mes informations</h3>
+            <div style="display: grid; gap: 1.5rem;">
+                <div>
+                    {{ form_label(form.firstName) }}
+                    {{ form_widget(form.firstName) }}
+                    {{ form_errors(form.firstName) }}
+                </div>
+                <div>
+                    {{ form_label(form.lastName) }}
+                    {{ form_widget(form.lastName) }}
+                    {{ form_errors(form.lastName) }}
+                </div>
+                <div>
+                    {{ form_label(form.profilePictureFile) }}
+                    {{ form_widget(form.profilePictureFile) }}
+                    {{ form_errors(form.profilePictureFile) }}
+                    <small style="color: #8b8b8b; font-size: 0.75rem; margin-top: 0.25rem; display: block;">Formats acceptés : JPEG, PNG, GIF, WebP (max 5Mo)</small>
+                </div>
+            </div>
+            <div style="margin-top: 2rem;">
+                <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+            </div>
+            {{ form_end(form) }}
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,151 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Articles - abdelhadi Blog{% endblock %}
+
+{% block body %}
+<header class="mb-5 fade-in">
+    <h1 style="font-size: 2.5rem; font-weight: 300; margin-bottom: 0.75rem; color: #000000; letter-spacing: -0.02em;">Articles</h1>
+    <p style="color: #4a4a4a; font-size: 1rem; font-weight: 300;">Découvrez tous nos articles publiés</p>
+</header>
+
+<!-- Barre de recherche et filtre par catégorie -->
+<section class="mb-4 fade-in">
+    <div class="responsive-padding" style="background: #ffffff; border: 1px solid #e5e5e5; padding: 1.5rem;">
+        <form method="GET" action="{{ path('app_post_index') }}" id="searchForm" style="display: grid; gap: 1.5rem;">
+            <!-- Barre de recherche -->
+            <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+                <label for="search" style="font-weight: 400; color: #000000; font-size: 0.875rem; margin: 0; min-width: 100px;">Rechercher :</label>
+                <div style="flex: 1; display: flex; gap: 0.5rem; min-width: 250px;">
+                    <input 
+                        type="text" 
+                        name="search" 
+                        id="search" 
+                        value="{{ searchTerm }}" 
+                        placeholder="Rechercher par titre..." 
+                        autocomplete="off"
+                        style="flex: 1; padding: 0.5rem 1rem; border: 1px solid #e5e5e5; background: #ffffff; color: #000000; font-size: 0.875rem;"
+                    >
+                    <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+                        <i class="bi bi-search"></i> Rechercher
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Filtre par catégorie -->
+            {% if categories|length > 0 %}
+                <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+                    <label for="category" style="font-weight: 400; color: #000000; font-size: 0.875rem; margin: 0; min-width: 100px;">Catégorie :</label>
+                    <select name="category" id="category" onchange="this.form.submit()" style="padding: 0.5rem 1rem; border: 1px solid #e5e5e5; background: #ffffff; color: #000000; font-size: 0.875rem; min-width: 200px; cursor: pointer;">
+                        <option value="0" {{ selectedCategory is null ? 'selected' : '' }}>Toutes les catégories</option>
+                        {% for category in categories %}
+                            <option value="{{ category.id }}" {{ selectedCategory == category.id ? 'selected' : '' }}>{{ category.name }}</option>
+                        {% endfor %}
+                    </select>
+                    {% if searchTerm %}
+                        <input type="hidden" name="search" value="{{ searchTerm }}">
+                    {% endif %}
+                </div>
+            {% endif %}
+            
+            <!-- Boutons de réinitialisation -->
+            {% if selectedCategory or searchTerm %}
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <a href="{{ path('app_post_index') }}" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+                        <i class="bi bi-x-circle"></i> Réinitialiser les filtres
+                    </a>
+                </div>
+            {% endif %}
+        </form>
+    </div>
+</section>
+
+{% if posts|length > 0 %}
+    <section>
+        <div class="row g-4">
+            {% for post in posts %}
+                <div class="col-md-6 col-lg-4">
+                    <article class="article-card">
+                        {% if post.picture %}
+                            <img src="{{ post.picture }}" alt="{{ post.title }}" class="article-image">
+                        {% else %}
+                            <div class="article-image" style="display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-journal-text" style="font-size: 4rem; color: rgba(255,255,255,0.5);"></i>
+                            </div>
+                        {% endif %}
+                        <div class="article-body">
+                            <div class="article-meta">
+                                {% if post.category %}
+                                    <span class="badge badge-secondary">{{ post.category.name }}</span>
+                                {% endif %}
+                                <span class="badge badge-primary">
+                                    <i class="bi bi-calendar3"></i> {{ (post.publishedAt ?? post.createdAt)|date('d/m/Y') }}
+                                </span>
+                            </div>
+                            <h3 class="article-title">{{ post.title }}</h3>
+                            <p class="article-excerpt" style="line-height: 1.6;">
+                                {{ post.content|length > 120 ? post.content|slice(0, 120) ~ '...' : post.content }}
+                            </p>
+                            <a href="{{ path('app_post_show', {'id': post.id}) }}" class="btn btn-primary" style="align-self: flex-start;">
+                                Lire l'article <i class="bi bi-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+{% else %}
+    <section>
+        <div style="background: white; border: 1px solid #e5e5e5; padding: 4rem 2rem; text-align: center;">
+            <i class="bi bi-journal-x" style="font-size: 4rem; color: #8b8b8b; margin-bottom: 1rem;"></i>
+            <h3 style="color: #000000; margin-bottom: 0.5rem; font-weight: 300;">Aucun article</h3>
+            <p style="color: #4a4a4a; font-weight: 300;">
+                {% if searchTerm %}
+                    Aucun article trouvé pour "{{ searchTerm }}".
+                    {% if selectedCategory %}
+                        Aucun article dans cette catégorie ne correspond à votre recherche.
+                    {% endif %}
+                {% elseif selectedCategory %}
+                    Aucun article publié dans cette catégorie pour le moment.
+                {% else %}
+                    Aucun article publié pour le moment.
+                {% endif %}
+            </p>
+            {% if selectedCategory or searchTerm %}
+                <a href="{{ path('app_post_index') }}" class="btn btn-primary" style="margin-top: 1rem;">
+                    Voir tous les articles
+                </a>
+            {% endif %}
+        </div>
+    </section>
+{% endif %}
+
+<script>
+    // Recherche automatique en temps réel
+    (function() {
+        const searchInput = document.getElementById('search');
+        const searchForm = document.getElementById('searchForm');
+        let searchTimeout;
+        
+        if (searchInput && searchForm) {
+            searchInput.addEventListener('input', function() {
+                // Annuler le timeout précédent
+                clearTimeout(searchTimeout);
+                
+                // Attendre 500ms après la dernière frappe avant de soumettre
+                searchTimeout = setTimeout(function() {
+                    searchForm.submit();
+                }, 500);
+            });
+            
+            // Soumettre immédiatement si l'utilisateur appuie sur Entrée
+            searchInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    clearTimeout(searchTimeout);
+                    searchForm.submit();
+                }
+            });
+        }
+    })();
+</script>
+{% endblock %}

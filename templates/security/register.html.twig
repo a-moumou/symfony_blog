@@ -1,0 +1,74 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription - abdelhadi Blog{% endblock %}
+
+{% block body %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <div style="background: white; border-radius: 1rem; border: 1px solid #e2e8f0; overflow: hidden;">
+        <div style="background: #ffffff; border-bottom: 1px solid #e5e5e5; padding: 2.5rem; text-align: center;">
+            <h2 style="font-size: 1.5rem; font-weight: 300; margin: 0; color: #000000; letter-spacing: -0.02em;">
+                <i class="bi bi-person-plus me-2"></i>Créer un compte
+            </h2>
+        </div>
+        
+        <div style="padding: 2rem;">
+            {{ form_start(registrationForm, {'attr': {'novalidate': 'novalidate'}}) }}
+                
+                <div style="margin-bottom: 1.5rem;">
+                    {{ form_label(registrationForm.email, null, {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(registrationForm.email, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(registrationForm.email) }}
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div>
+                        {{ form_label(registrationForm.firstName, null, {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(registrationForm.firstName, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(registrationForm.firstName) }}
+                    </div>
+                    <div>
+                        {{ form_label(registrationForm.lastName, null, {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(registrationForm.lastName, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(registrationForm.lastName) }}
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    {{ form_label(registrationForm.plainPassword.first, null, {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(registrationForm.plainPassword.first, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(registrationForm.plainPassword.first) }}
+                </div>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    {{ form_label(registrationForm.plainPassword.second, null, {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(registrationForm.plainPassword.second, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(registrationForm.plainPassword.second) }}
+                </div>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <div style="display: flex; align-items: start;">
+                        {{ form_widget(registrationForm.agreeTerms, {'attr': {'style': 'margin-right: 0.5rem; margin-top: 0.25rem;'}}) }}
+                        {{ form_label(registrationForm.agreeTerms, null, {'label_attr': {'style': 'margin: 0; color: #4a5568;'}}) }}
+                    </div>
+                    {{ form_errors(registrationForm.agreeTerms) }}
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem;">
+                    Créer mon compte
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </button>
+                
+            {{ form_end(registrationForm) }}
+
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #e2e8f0; text-align: center;">
+                <p style="color: #718096; margin: 0;">
+                    Déjà un compte ? 
+                    <a href="{{ path('app_login') }}" style="color: #667eea; text-decoration: none; font-weight: 500;">
+                        Se connecter
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

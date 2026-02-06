@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Erreur serveur - abdelhadi Blog{% endblock %}
+
+{% block body %}
+<div style="max-width: 800px; margin: 0 auto; padding: 3rem 1.5rem; min-height: 60vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+    <div style="margin-bottom: 2rem;">
+        <div style="font-size: 8rem; font-weight: 300; color: #000000; line-height: 1; margin-bottom: 1rem;">
+            500
+        </div>
+        <h1 style="font-size: 2rem; font-weight: 300; color: #000000; margin-bottom: 1rem; letter-spacing: -0.02em;">
+            Erreur serveur
+        </h1>
+        <p style="color: #4a4a4a; font-size: 1rem; font-weight: 300; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">
+            Une erreur interne s'est produite. Veuillez réessayer plus tard.
+        </p>
+    </div>
+    
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+        <a href="{{ path('app_home') }}" class="btn btn-primary" style="text-decoration: none;">
+            <i class="bi bi-house-door me-2"></i>Retour à l'accueil
+        </a>
+        <button onclick="window.location.reload()" class="btn btn-secondary" style="text-decoration: none; border: 1px solid #e5e5e5; background: #ffffff; color: #000000; padding: 0.75rem 1.5rem; cursor: pointer;">
+            <i class="bi bi-arrow-clockwise me-2"></i>Réessayer
+        </button>
+    </div>
+</div>
+
+<style>
+    @media (max-width: 768px) {
+        div[style*="font-size: 8rem"] {
+            font-size: 5rem !important;
+        }
+        h1[style*="font-size: 2rem"] {
+            font-size: 1.5rem !important;
+        }
+        div[style*="padding: 3rem"] {
+            padding: 2rem 1rem !important;
+        }
+    }
+</style>
+{% endblock %}

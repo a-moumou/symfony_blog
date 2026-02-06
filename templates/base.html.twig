@@ -1,17 +1,1961 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}abdelhadi Blog{% endblock %}</title>
         <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
         {% block stylesheets %}
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+            <style>
+                :root {
+                    /* Palette neutre et élégante */
+                    --primary: #000000;
+                    --primary-dark: #1a1a1a;
+                    --primary-light: #4a4a4a;
+                    --secondary: #6b6b6b;
+                    --accent: #8b8b8b;
+                    --success: #2d2d2d;
+                    --warning: #4a4a4a;
+                    --danger: #1a1a1a;
+                    --info: #3a3a3a;
+                    
+                    /* Couleurs de fond */
+                    --bg-primary: #ffffff;
+                    --bg-secondary: #fafafa;
+                    --bg-tertiary: #f5f5f5;
+                    --bg-dark: #000000;
+                    
+                    /* Couleurs de texte */
+                    --text-primary: #000000;
+                    --text-secondary: #4a4a4a;
+                    --text-muted: #8b8b8b;
+                    --text-light: #b8b8b8;
+                    
+                    /* Bordures */
+                    --border-color: #e5e5e5;
+                    --border-radius: 0;
+                    --border-radius-sm: 0;
+                    
+                    /* Ombres subtiles */
+                    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+                    --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+                    --shadow-md: 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+                    --shadow-lg: 0 4px 8px 0 rgba(0, 0, 0, 0.05);
+                    --shadow-xl: 0 8px 16px 0 rgba(0, 0, 0, 0.05);
+                }
+                
+                * {
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: border-box;
+                }
+                
+                .app-wrapper.no-sidebar .row {
+                    margin-left: 0 !important;
+                    margin-right: 0 !important;
+                }
+                
+                .app-wrapper.no-sidebar .row > * {
+                    padding-left: calc(var(--bs-gutter-x) * 0.5);
+                    padding-right: calc(var(--bs-gutter-x) * 0.5);
+                }
+                
+                html {
+                    width: 100%;
+                    overflow-x: hidden;
+                }
+                
+                body {
+                    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+                    background: #ffffff !important;
+                    color: var(--text-primary);
+                    line-height: 1.6;
+                    min-height: 100vh;
+                    font-weight: 400;
+                    font-size: 16px;
+                    letter-spacing: 0;
+                    width: 100%;
+                    margin: 0;
+                    padding: 0;
+                    overflow-x: hidden;
+                    text-rendering: optimizeLegibility;
+                    -webkit-font-smoothing: antialiased;
+                    -moz-osx-font-smoothing: grayscale;
+                }
+                
+                /* Gestion du retour à la ligne pour éviter les débordements */
+                p, div, article, section, span, h1, h2, h3, h4, h5, h6 {
+                    word-wrap: break-word;
+                    overflow-wrap: break-word;
+                    word-break: normal;
+                    max-width: 100%;
+                    hyphens: auto;
+                }
+                
+                /* Correction spécifique pour la page de profil - éviter la coupure excessive */
+                div[style*="flex: 1"] p,
+                div[style*="flex: 1"] span,
+                div[style*="flex: 1"] h2,
+                div[style*="flex: 1"] h3 {
+                    word-break: normal !important;
+                    overflow-wrap: break-word !important;
+                    white-space: normal !important;
+                }
+                
+                /* Correction pour les conteneurs flex dans la page de profil */
+                div[style*="display: flex; gap: 3rem"] {
+                    flex-wrap: wrap;
+                }
+                
+                div[style*="display: flex; gap: 3rem"] > div[style*="flex: 1"] {
+                    min-width: 200px;
+                    flex: 1 1 auto;
+                }
+                
+                /* Amélioration de la lisibilité du texte */
+                p {
+                    line-height: 1.7;
+                    margin-bottom: 1rem;
+                    text-align: left;
+                }
+                
+                h1, h2, h3, h4, h5, h6 {
+                    line-height: 1.3;
+                    margin-bottom: 0.75rem;
+                    font-weight: 400;
+                    text-align: left;
+                }
+                
+                /* Amélioration de l'affichage du contenu des articles */
+                article div[style*="font-size"] {
+                    text-align: left !important;
+                    text-rendering: optimizeLegibility;
+                    -webkit-font-smoothing: antialiased;
+                    -moz-osx-font-smoothing: grayscale;
+                }
+                
+                /* Espacement optimal pour la lecture */
+                article p, article div {
+                    margin-bottom: 1.25rem;
+                }
+                
+                /* S'assurer que les conteneurs ne débordent pas */
+                article, section, .content-area {
+                    overflow-x: hidden;
+                    max-width: 100%;
+                }
+                
+                body > * {
+                    background: transparent !important;
+                }
+                
+                body > .app-wrapper {
+                    background: transparent !important;
+                }
+                
+                html {
+                    background: #ffffff !important;
+                }
+                
+                /* Structure principale */
+                .app-wrapper {
+                    display: flex;
+                    min-height: 100vh;
+                    width: 100%;
+                }
+                
+                .app-wrapper.no-sidebar {
+                    display: block;
+                    min-height: 100vh;
+                    width: 100%;
+                }
+                
+                /* Sidebar minimaliste */
+                .sidebar {
+                    width: 260px;
+                    background: #ffffff;
+                    border-right: 1px solid #e5e5e5;
+                    position: fixed;
+                    height: 100vh;
+                    overflow-y: auto;
+                    z-index: 1000;
+                }
+                
+                .sidebar-header {
+                    padding: 2.5rem 2rem;
+                    background: #ffffff;
+                    border-bottom: 1px solid #e5e5e5;
+                }
+                
+                .sidebar-header h1 {
+                    font-size: 1.25rem;
+                    font-weight: 400;
+                    margin: 0;
+                    color: #000000;
+                    display: flex;
+                    align-items: center;
+                    gap: 0.75rem;
+                    letter-spacing: -0.02em;
+                }
+                
+                .sidebar-nav {
+                    padding: 1.5rem 0;
+                }
+                
+                .sidebar-nav .nav-item {
+                    margin: 0;
+                }
+                
+                .sidebar-nav .nav-link {
+                    padding: 0.875rem 2rem;
+                    color: #4a4a4a;
+                    text-decoration: none;
+                    display: flex;
+                    align-items: center;
+                    gap: 0.875rem;
+                    transition: all 0.2s ease;
+                    border-left: 2px solid transparent;
+                    font-weight: 300;
+                    font-size: 0.9375rem;
+                }
+                
+                .sidebar-nav .nav-link:hover {
+                    background: #fafafa;
+                    color: #000000;
+                    border-left-color: #000000;
+                }
+                
+                .sidebar-nav .nav-link.active {
+                    background: #fafafa;
+                    color: #000000;
+                    border-left-color: #000000;
+                    font-weight: 400;
+                }
+                
+                .sidebar-nav .nav-link i {
+                    width: 20px;
+                    text-align: center;
+                    font-size: 1rem;
+                }
+                
+                /* Zone principale */
+                .main-content {
+                    flex: 1;
+                    margin-left: 260px;
+                    display: flex;
+                    flex-direction: column;
+                    background: #ffffff;
+                }
+                
+                .app-wrapper.no-sidebar .main-content.no-sidebar {
+                    margin-left: 0;
+                    width: 100%;
+                    display: block;
+                }
+                
+                .main-content.no-sidebar {
+                    margin-left: 0;
+                    width: 100%;
+                }
+                
+                /* Navbar normale pour utilisateurs */
+                .navbar-normal {
+                    background: #ffffff !important;
+                    border-bottom: 1px solid #e5e5e5;
+                    padding: 0;
+                    width: 100%;
+                }
+                
+                .navbar-normal .navbar-container {
+                    max-width: 1400px;
+                    margin: 0 auto;
+                    padding: 1.25rem 3rem;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    width: 100%;
+                    position: relative;
+                    flex-wrap: nowrap;
+                }
+                
+                .navbar-normal .navbar-brand {
+                    font-size: 1.25rem;
+                    font-weight: 400;
+                    color: #000000;
+                    text-decoration: none;
+                    display: flex;
+                    align-items: center;
+                    gap: 0.75rem;
+                    letter-spacing: -0.02em;
+                    white-space: nowrap;
+                }
+                
+                .navbar-normal .navbar-nav {
+                    display: flex;
+                    align-items: center;
+                    gap: 2.5rem;
+                    margin: 0;
+                    padding: 0;
+                    flex-direction: row;
+                }
+                
+                /* Checkbox caché pour le menu burger */
+                .burger-checkbox {
+                    display: none;
+                }
+                
+                /* Bouton burger - Style unifié pour user et admin */
+                .navbar-burger,
+                .mobile-menu-btn {
+                    display: none;
+                    flex-direction: column;
+                    justify-content: space-around;
+                    width: 28px;
+                    height: 28px;
+                    background: transparent;
+                    border: none;
+                    cursor: pointer;
+                    padding: 0;
+                    z-index: 1002;
+                    position: relative;
+                    margin-right: 1rem;
+                    flex-shrink: 0;
+                    gap: 4px;
+                }
+                
+                /* Forcer l'affichage sur mobile pour debug */
+                @media (max-width: 992px) {
+                    .navbar-burger,
+                    .mobile-menu-btn {
+                        display: flex !important;
+                        visibility: visible !important;
+                        opacity: 1 !important;
+                    }
+                }
+                
+                .navbar-burger span,
+                .mobile-menu-btn span {
+                    width: 100%;
+                    height: 3px;
+                    background: #000000;
+                    border-radius: 2px;
+                    transition: all 0.3s ease;
+                    transform-origin: center;
+                    display: block;
+                }
+                
+                /* Animation du burger quand le checkbox est coché */
+                #navbarBurgerToggle:checked + .navbar-burger span:nth-child(1),
+                #mobileMenuToggle:checked + .mobile-menu-btn span:nth-child(1) {
+                    transform: rotate(45deg) translate(5px, 5px);
+                }
+                
+                #navbarBurgerToggle:checked + .navbar-burger span:nth-child(2),
+                #mobileMenuToggle:checked + .mobile-menu-btn span:nth-child(2) {
+                    opacity: 0;
+                }
+                
+                #navbarBurgerToggle:checked + .navbar-burger span:nth-child(3),
+                #mobileMenuToggle:checked + .mobile-menu-btn span:nth-child(3) {
+                    transform: rotate(-45deg) translate(7px, -6px);
+                }
+                
+                .navbar-burger:hover span,
+                .mobile-menu-btn:hover span {
+                    background: #4a4a4a;
+                }
+                
+                /* Cacher le menu burger sur desktop */
+                @media (min-width: 993px) {
+                    .navbar-burger,
+                    .mobile-menu-btn {
+                        display: none !important;
+                    }
+                }
+                
+                .navbar-normal .nav-link {
+                    color: #4a4a4a;
+                    text-decoration: none;
+                    font-weight: 300;
+                    font-size: 0.9375rem;
+                    transition: all 0.2s ease;
+                    padding: 0.5rem 0;
+                    display: inline-block;
+                    white-space: nowrap;
+                }
+                
+                .navbar-normal .nav-link:hover {
+                    color: #000000;
+                }
+                
+                .navbar-normal .nav-link.active {
+                    color: #000000;
+                    font-weight: 400;
+                }
+                
+                /* Header fixe */
+                .top-header {
+                    background: #ffffff;
+                    border-bottom: 1px solid #e5e5e5;
+                    padding: 1.5rem 3rem;
+                    position: sticky;
+                    top: 0;
+                    z-index: 100;
+                }
+                
+                .top-header-content {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    position: relative;
+                }
+                
+                .user-menu {
+                    display: flex;
+                    align-items: center;
+                    gap: 1.5rem;
+                }
+                
+                .user-menu a {
+                    color: #4a4a4a;
+                    text-decoration: none;
+                    padding: 0;
+                    transition: all 0.2s;
+                    font-weight: 300;
+                    font-size: 0.875rem;
+                    letter-spacing: -0.01em;
+                }
+                
+                .user-menu a:hover {
+                    color: #000000;
+                }
+                
+                /* Contenu principal */
+                .content-area {
+                    flex: 1;
+                    padding: 4rem 3rem;
+                    max-width: 1200px;
+                    margin: 0 auto;
+                    width: 100%;
+                    box-sizing: border-box;
+                }
+                
+                .app-wrapper.no-sidebar .content-area {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    margin-left: 0 !important;
+                    margin-right: 0 !important;
+                    padding-left: 1.5rem;
+                    padding-right: 1.5rem;
+                    box-sizing: border-box;
+                }
+                
+                .app-wrapper.no-sidebar .main-content.no-sidebar {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                }
+                
+                .app-wrapper.no-sidebar footer {
+                    width: 100%;
+                    max-width: 100%;
+                    margin-left: 0;
+                    margin-right: 0;
+                    padding-left: 1.5rem;
+                    padding-right: 1.5rem;
+                    box-sizing: border-box;
+                }
+                
+                .app-wrapper.no-sidebar section,
+                .app-wrapper.no-sidebar article,
+                .app-wrapper.no-sidebar header {
+                    width: 100%;
+                    max-width: 100%;
+                    margin-left: 0;
+                    margin-right: 0;
+                }
+                
+                /* Cards minimalistes */
+                .article-card {
+                    background: #ffffff;
+                    overflow: hidden;
+                    transition: all 0.3s ease;
+                    border: 1px solid #e5e5e5;
+                    height: 100%;
+                    display: flex;
+                    flex-direction: column;
+                }
+                
+                .article-card:hover {
+                    border-color: #000000;
+                }
+                
+                .article-image {
+                    width: 100%;
+                    height: 240px;
+                    object-fit: cover;
+                    background: #f5f5f5;
+                }
+                
+                .article-body {
+                    padding: 2rem;
+                    flex: 1;
+                    display: flex;
+                    flex-direction: column;
+                }
+                
+                .article-meta {
+                    display: flex;
+                    gap: 1rem;
+                    margin-bottom: 1rem;
+                    flex-wrap: wrap;
+                }
+                
+                .article-title {
+                    font-size: 1.25rem;
+                    font-weight: 400;
+                    color: #000000;
+                    margin-bottom: 1rem;
+                    line-height: 1.4;
+                    letter-spacing: -0.02em;
+                }
+                
+                .article-excerpt {
+                    color: #4a4a4a;
+                    flex: 1;
+                    margin-bottom: 1.5rem;
+                    line-height: 1.7;
+                    font-size: 0.9375rem;
+                    font-weight: 300;
+                }
+                
+                /* Boutons minimalistes */
+                .btn {
+                    padding: 0.75rem 1.5rem;
+                    font-weight: 300;
+                    border: 1px solid #000000;
+                    transition: all 0.2s ease;
+                    cursor: pointer;
+                    font-size: 0.875rem;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 0.5rem;
+                    text-decoration: none;
+                    letter-spacing: -0.01em;
+                }
+                
+                .btn-primary {
+                    background: #000000;
+                    color: #ffffff;
+                    border-color: #000000;
+                }
+                
+                .btn-primary:hover {
+                    background: #1a1a1a;
+                    border-color: #1a1a1a;
+                }
+                
+                .btn-success {
+                    background: #000000;
+                    color: #ffffff;
+                    border-color: #000000;
+                }
+                
+                .btn-success:hover {
+                    background: #1a1a1a;
+                    border-color: #1a1a1a;
+                }
+                
+                .btn-secondary {
+                    background: #ffffff;
+                    color: #000000;
+                    border-color: #e5e5e5;
+                }
+                
+                .btn-secondary:hover {
+                    background: #fafafa;
+                    border-color: #000000;
+                }
+                
+                .btn-danger {
+                    background: #ffffff;
+                    color: #000000;
+                    border-color: #e5e5e5;
+                }
+                
+                .btn-danger:hover {
+                    background: #fafafa;
+                    border-color: #000000;
+                }
+                
+                .btn-warning {
+                    background: #ffffff;
+                    color: #000000;
+                    border-color: #e5e5e5;
+                }
+                
+                .btn-info {
+                    background: #ffffff;
+                    color: #000000;
+                    border-color: #e5e5e5;
+                }
+                
+                /* Formulaires minimalistes */
+                .form-control, .form-select {
+                    border: 1px solid #e5e5e5;
+                    padding: 0.875rem 1rem;
+                    transition: all 0.2s ease;
+                    font-size: 0.9375rem;
+                    background: #ffffff;
+                    font-weight: 300;
+                }
+                
+                .form-control:focus, .form-select:focus {
+                    border-color: #000000;
+                    outline: none;
+                    background: #ffffff;
+                }
+                
+                .form-control:disabled {
+                    background: #f5f5f5;
+                    color: #4a4a4a;
+                    cursor: not-allowed;
+                }
+                
+                .form-label {
+                    font-weight: 400;
+                    color: #000000;
+                    margin-bottom: 0.5rem;
+                    font-size: 0.875rem;
+                    letter-spacing: -0.01em;
+                    display: block;
+                }
+                
+                /* Checkboxes */
+                input[type="checkbox"] {
+                    width: 18px;
+                    height: 18px;
+                    margin: 0;
+                    cursor: pointer;
+                    accent-color: #000000;
+                    flex-shrink: 0;
+                }
+                
+                label[for*="roles"], label[for*="isActive"] {
+                    margin-left: 0.5rem;
+                    font-weight: 300;
+                    cursor: pointer;
+                    color: #000000;
+                    font-size: 0.9375rem;
+                }
+                
+                .form-check {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    margin-bottom: 0.75rem;
+                }
+                
+                .form-check-input {
+                    margin: 0;
+                    flex-shrink: 0;
+                }
+                
+                .form-check-label {
+                    margin: 0;
+                }
+                
+                /* Erreurs de formulaire */
+                .form-error {
+                    color: #000000;
+                    font-size: 0.875rem;
+                    margin-top: 0.25rem;
+                }
+                
+                ul.form-error-list {
+                    list-style: none;
+                    padding: 0;
+                    margin: 0.25rem 0 0 0;
+                }
+                
+                ul.form-error-list li {
+                    color: #000000;
+                    font-size: 0.875rem;
+                }
+                
+                /* Badges minimalistes */
+                .badge {
+                    padding: 0.375rem 0.75rem;
+                    font-size: 0.75rem;
+                    font-weight: 300;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.375rem;
+                    letter-spacing: -0.01em;
+                }
+                
+                .badge-primary {
+                    background: #000000;
+                    color: #ffffff;
+                }
+                
+                .badge-secondary {
+                    background: #f5f5f5;
+                    color: #4a4a4a;
+                    border: 1px solid #e5e5e5;
+                }
+                
+                .badge-success {
+                    background: #000000;
+                    color: #ffffff;
+                }
+                
+                .badge-danger {
+                    background: #000000;
+                    color: #ffffff;
+                }
+                
+                .badge-warning {
+                    background: #f5f5f5;
+                    color: #4a4a4a;
+                    border: 1px solid #e5e5e5;
+                }
+                
+                .badge-info {
+                    background: #f5f5f5;
+                    color: #4a4a4a;
+                    border: 1px solid #e5e5e5;
+                }
+                
+                /* Alerts minimalistes */
+                .alert {
+                    padding: 1.25rem 1.5rem;
+                    border-left: 2px solid;
+                    margin-bottom: 1.5rem;
+                    border: 1px solid #e5e5e5;
+                    border-left-width: 2px;
+                    display: flex;
+                    align-items: center;
+                    gap: 0.75rem;
+                    background: #ffffff;
+                }
+                
+                .alert-success {
+                    border-left-color: #000000;
+                    color: #000000;
+                }
+                
+                .alert-danger {
+                    border-left-color: #000000;
+                    color: #000000;
+                }
+                
+                .alert-info {
+                    border-left-color: #000000;
+                    color: #000000;
+                }
+                
+                .alert-warning {
+                    border-left-color: #000000;
+                    color: #000000;
+                }
+                
+                /* Tables minimalistes */
+                .table-wrapper {
+                    background: #ffffff;
+                    overflow: hidden;
+                    border: 1px solid #e5e5e5;
+                }
+                
+                .table {
+                    margin: 0;
+                }
+                
+                .table thead {
+                    background: #ffffff;
+                }
+                
+                .table thead th {
+                    padding: 1rem 1.5rem;
+                    font-weight: 400;
+                    color: #000000;
+                    border-bottom: 1px solid #e5e5e5;
+                    font-size: 0.75rem;
+                    letter-spacing: 0.05em;
+                    text-transform: uppercase;
+                }
+                
+                .table tbody td {
+                    padding: 1.25rem 1.5rem;
+                    border-bottom: 1px solid #f5f5f5;
+                    color: #4a4a4a;
+                    font-weight: 300;
+                }
+                
+                .table tbody tr {
+                    transition: all 0.2s ease;
+                }
+                
+                .table tbody tr:hover {
+                    background: #fafafa;
+                }
+                
+                /* Footer minimaliste */
+                footer {
+                    background: #ffffff !important;
+                    border-top: 1px solid #e5e5e5;
+                    padding: 3rem 3rem;
+                    text-align: center;
+                    color: #8b8b8b;
+                    margin-top: auto;
+                    font-weight: 300;
+                    font-size: 0.875rem;
+                }
+                
+                footer p {
+                    margin: 0;
+                }
+                
+                /* Supprimer tout élément bleu en bas */
+                body::after,
+                html::after,
+                .app-wrapper::after,
+                .main-content::after,
+                footer::after {
+                    display: none !important;
+                    content: none !important;
+                }
+                
+                /* S'assurer que tous les éléments enfants sont blancs */
+                .app-wrapper.no-sidebar,
+                .app-wrapper.no-sidebar > *,
+                .main-content.no-sidebar,
+                .main-content.no-sidebar > * {
+                    background: #ffffff !important;
+                }
+                
+                /* Supprimer tout élément avec background bleu */
+                [style*="background"][style*="blue"],
+                [style*="background"][style*="#"],
+                [class*="bg-"] {
+                    background: #ffffff !important;
+                }
+                
+                /* Forcer le body et html à être blanc */
+                html, body {
+                    background-color: #ffffff !important;
+                    background: #ffffff !important;
+                }
+                
+                /* Breadcrumb minimaliste */
+                .breadcrumb {
+                    background: transparent;
+                    padding: 0;
+                    margin-bottom: 2rem;
+                }
+                
+                .breadcrumb-item {
+                    display: inline-flex;
+                    align-items: center;
+                }
+                
+                .breadcrumb-item a {
+                    color: #4a4a4a;
+                    text-decoration: none;
+                    font-weight: 300;
+                    transition: all 0.2s;
+                    font-size: 0.875rem;
+                }
+                
+                .breadcrumb-item a:hover {
+                    color: #000000;
+                }
+                
+                .breadcrumb-item.active {
+                    color: #8b8b8b;
+                }
+                
+                /* Responsive */
+                @media (max-width: 992px) {
+                    .sidebar {
+                        transform: translateX(-100%);
+                        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                        width: 280px;
+                        position: fixed;
+                        z-index: 1001;
+                        height: 100vh;
+                        box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+                    }
+                    
+                    .sidebar.open {
+                        transform: translateX(0);
+                    }
+                    
+                    .main-content {
+                        margin-left: 0;
+                    }
+                    
+                    .navbar-burger,
+                    .mobile-menu-btn {
+                        display: flex !important;
+                        visibility: visible !important;
+                        opacity: 1 !important;
+                    }
+                    
+                    /* Contrôle du menu avec checkbox - Version admin */
+                    #mobileMenuToggle:checked ~ .main-content #sidebar {
+                        transform: translateX(0);
+                    }
+                    
+                    /* Label invisible pour fermer le menu en cliquant sur l'overlay */
+                    .overlay-close {
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        background: rgba(0, 0, 0, 0.5);
+                        z-index: 999;
+                        display: none;
+                        cursor: pointer;
+                        opacity: 0;
+                        visibility: hidden;
+                        transition: opacity 0.3s ease, visibility 0.3s ease;
+                    }
+                    
+                    #mobileMenuToggle:checked ~ .overlay-close {
+                        display: block;
+                        opacity: 1;
+                        visibility: visible;
+                    }
+                    
+                    .content-area {
+                        padding: 2rem 1.5rem;
+                        max-width: 100%;
+                    }
+                    
+                    .app-wrapper.no-sidebar .content-area {
+                        padding-left: 1.5rem;
+                        padding-right: 1.5rem;
+                        max-width: 100%;
+                    }
+                    
+                    .top-header {
+                        padding: 1rem 1.5rem;
+                    }
+                    
+                    .navbar-normal .navbar-container {
+                        padding: 1rem 1.5rem;
+                        position: relative;
+                        flex-wrap: wrap;
+                    }
+                    
+                    .navbar-burger,
+                    .mobile-menu-btn {
+                        display: flex !important;
+                        visibility: visible !important;
+                        opacity: 1 !important;
+                    }
+                    
+                    .navbar-normal .navbar-nav {
+                        position: absolute;
+                        top: 100%;
+                        left: 0;
+                        right: 0;
+                        background: #ffffff;
+                        border-bottom: 1px solid #e5e5e5;
+                        flex-direction: column;
+                        align-items: flex-start;
+                        gap: 0;
+                        width: 100%;
+                        margin-top: 0;
+                        padding: 0;
+                        max-height: 0;
+                        overflow: hidden;
+                        transition: max-height 0.3s ease, padding 0.3s ease;
+                        z-index: 1000;
+                    }
+                    
+                    /* Contrôle du menu avec checkbox - Version user */
+                    #navbarBurgerToggle:checked ~ label + nav.navbar-nav {
+                        max-height: 500px;
+                        padding: 1rem 1.5rem;
+                    }
+                    
+                    /* Fallback avec :has() pour les navigateurs qui le supportent */
+                    @supports selector(:has(*)) {
+                        .navbar-container:has(#navbarBurgerToggle:checked) nav.navbar-nav {
+                            max-height: 500px;
+                            padding: 1rem 1.5rem;
+                        }
+                    }
+                    
+                    .navbar-normal .nav-link {
+                        width: 100%;
+                        padding: 1rem 0;
+                        border-bottom: 1px solid #f5f5f5;
+                    }
+                    
+                    .navbar-normal .nav-link:last-child {
+                        border-bottom: none;
+                    }
+                    
+                    .navbar-normal .nav-link {
+                        font-size: 0.875rem;
+                    }
+                    
+                    .article-card {
+                        margin-bottom: 1.5rem;
+                    }
+                    
+                    .article-body {
+                        padding: 1.5rem;
+                    }
+                    
+                    .user-menu {
+                        gap: 1rem;
+                        flex-wrap: wrap;
+                    }
+                    
+                    article[style*="padding: 3.5rem"],
+                    section[style*="padding: 2.5rem"],
+                    div[style*="padding: 1.5rem"] {
+                        padding-left: 1.5rem !important;
+                        padding-right: 1.5rem !important;
+                    }
+                    
+                    div[style*="padding: 6rem 2rem"] {
+                        padding: 3rem 1.5rem !important;
+                    }
+                }
+                
+                @media (max-width: 768px) {
+                    .content-area {
+                        padding: 1.5rem 1rem;
+                        max-width: 100%;
+                    }
+                    
+                    .app-wrapper.no-sidebar .content-area {
+                        padding-left: 1rem;
+                        padding-right: 1rem;
+                        max-width: 100%;
+                    }
+                    
+                    .top-header {
+                        padding: 1rem;
+                    }
+                    
+                    .top-header-content {
+                        flex-direction: row;
+                        justify-content: space-between;
+                        align-items: center;
+                        gap: 1rem;
+                    }
+                    
+                    .navbar-burger,
+                    .mobile-menu-btn {
+                        display: flex !important;
+                        visibility: visible !important;
+                        opacity: 1 !important;
+                        order: -1;
+                        position: relative;
+                        z-index: 1003;
+                    }
+                    
+                    .navbar-normal .navbar-container {
+                        padding: 1rem;
+                        position: relative;
+                    }
+                    
+                    .navbar-burger,
+                    .mobile-menu-btn {
+                        display: flex !important;
+                    }
+                    
+                    .navbar-normal .navbar-brand {
+                        font-size: 1.125rem;
+                    }
+                    
+                    .navbar-normal .navbar-nav {
+                        position: absolute;
+                        top: 100%;
+                        left: 0;
+                        right: 0;
+                        background: #ffffff;
+                        border-bottom: 1px solid #e5e5e5;
+                        flex-direction: column;
+                        align-items: flex-start;
+                        gap: 0;
+                        width: 100%;
+                        margin-top: 0;
+                        padding: 0;
+                        max-height: 0;
+                        overflow: hidden;
+                        transition: max-height 0.3s ease, padding 0.3s ease;
+                        z-index: 1000;
+                    }
+                    
+                    /* Contrôle du menu avec checkbox - Version user (fallback) */
+                    #navbarBurgerToggle:checked ~ label + nav.navbar-nav {
+                        max-height: 500px;
+                        padding: 1rem;
+                    }
+                    
+                    /* Fallback avec :has() pour les navigateurs qui le supportent */
+                    @supports selector(:has(*)) {
+                        .navbar-container:has(#navbarBurgerToggle:checked) nav.navbar-nav {
+                            max-height: 500px;
+                            padding: 1rem;
+                        }
+                    }
+                    
+                    .navbar-normal .nav-link {
+                        padding: 1rem 0;
+                        width: 100%;
+                        border-bottom: 1px solid #f5f5f5;
+                    }
+                    
+                    .navbar-normal .nav-link:last-child {
+                        border-bottom: none;
+                    }
+                    
+                    .sidebar-header {
+                        padding: 1.5rem 1.5rem;
+                    }
+                    
+                    .sidebar-nav .nav-link {
+                        padding: 0.75rem 1.5rem;
+                    }
+                    
+                    .article-body {
+                        padding: 1.25rem;
+                    }
+                    
+                    .article-title {
+                        font-size: 1.125rem;
+                    }
+                    
+                    .article-excerpt {
+                        font-size: 0.875rem;
+                    }
+                    
+                    .user-menu {
+                        flex-direction: column;
+                        align-items: flex-start;
+                        gap: 0.75rem;
+                        width: 100%;
+                    }
+                    
+                    .user-menu a {
+                        padding: 0.5rem 0;
+                    }
+                    
+                    article[style*="padding: 3.5rem"],
+                    section[style*="padding: 2.5rem"] {
+                        padding: 1.5rem 1rem !important;
+                    }
+                    
+                    div[style*="padding: 1.5rem"] {
+                        padding: 1rem !important;
+                    }
+                    
+                    div[style*="padding: 6rem 2rem"] {
+                        padding: 2rem 1rem !important;
+                    }
+                    
+                    h1[style*="font-size: 3rem"] {
+                        font-size: 2rem !important;
+                    }
+                    
+                    h1[style*="font-size: 2.5rem"] {
+                        font-size: 1.75rem !important;
+                    }
+                    
+                    header.mb-5 {
+                        margin-bottom: 2rem !important;
+                    }
+                    
+                    section.mb-4 {
+                        margin-bottom: 1.5rem !important;
+                    }
+                    
+                    section.mb-5 {
+                        margin-bottom: 2rem !important;
+                    }
+                }
+                
+                @media (max-width: 576px) {
+                    .content-area {
+                        padding: 1rem;
+                        max-width: 100%;
+                    }
+                    
+                    .app-wrapper.no-sidebar .content-area {
+                        padding-left: 1rem;
+                        padding-right: 1rem;
+                        max-width: 100%;
+                    }
+                    
+                    .top-header {
+                        padding: 0.75rem 1rem;
+                    }
+                    
+                    .navbar-normal .navbar-container {
+                        padding: 0.75rem 1rem;
+                    }
+                    
+                    .navbar-normal .navbar-brand {
+                        font-size: 1rem;
+                    }
+                    
+                    .sidebar {
+                        width: 100%;
+                    }
+                    
+                    .navbar-burger,
+                    .mobile-menu-btn {
+                        display: flex !important;
+                        visibility: visible !important;
+                        opacity: 1 !important;
+                        position: relative;
+                        z-index: 1003;
+                    }
+                    
+                    .sidebar-header {
+                        padding: 1.25rem 1rem;
+                    }
+                    
+                    .sidebar-header h1 {
+                        font-size: 1.125rem;
+                    }
+                    
+                    .sidebar-nav .nav-link {
+                        padding: 0.75rem 1rem;
+                        font-size: 0.875rem;
+                    }
+                    
+                    .article-body {
+                        padding: 1rem;
+                    }
+                    
+                    .article-image {
+                        height: 200px;
+                    }
+                    
+                    .article-title {
+                        font-size: 1rem;
+                    }
+                    
+                    .article-excerpt {
+                        font-size: 0.8125rem;
+                    }
+                    
+                    .article-meta {
+                        gap: 0.5rem;
+                    }
+                    
+                    .badge {
+                        font-size: 0.75rem;
+                        padding: 0.25rem 0.5rem;
+                    }
+                    
+                    article[style*="padding: 3.5rem"],
+                    section[style*="padding: 2.5rem"] {
+                        padding: 1rem !important;
+                    }
+                    
+                    div[style*="padding: 1.5rem"] {
+                        padding: 0.75rem !important;
+                    }
+                    
+                    div[style*="padding: 6rem 2rem"] {
+                        padding: 2rem 1rem !important;
+                    }
+                    
+                    h1[style*="font-size: 3rem"] {
+                        font-size: 1.75rem !important;
+                    }
+                    
+                    h1[style*="font-size: 2.5rem"] {
+                        font-size: 1.5rem !important;
+                    }
+                    
+                    article h1[style*="font-size: 2.5rem"] {
+                        font-size: 1.5rem !important;
+                    }
+                    
+                    header.mb-5 {
+                        margin-bottom: 1.5rem !important;
+                    }
+                    
+                    section.mb-4 {
+                        margin-bottom: 1rem !important;
+                    }
+                    
+                    section.mb-5 {
+                        margin-bottom: 1.5rem !important;
+                    }
+                    
+                    .row.g-4 {
+                        margin-left: -0.5rem !important;
+                        margin-right: -0.5rem !important;
+                    }
+                    
+                    .row.g-4 > * {
+                        padding-left: 0.5rem !important;
+                        padding-right: 0.5rem !important;
+                    }
+                    
+                    /* Correction finale pour tous les éléments */
+                    *[style*="padding: 3.5rem"],
+                    *[style*="padding: 2.5rem"],
+                    *[style*="padding: 6rem"] {
+                        padding-left: 1rem !important;
+                        padding-right: 1rem !important;
+                    }
+                    
+                    *[style*="padding: 1.5rem"] {
+                        padding: 0.75rem !important;
+                    }
+                    
+                    *[style*="max-width: 1200px"],
+                    *[style*="max-width: 1400px"] {
+                        max-width: 100% !important;
+                    }
+                }
+                
+                
+                /* Animations */
+                @keyframes fadeInUp {
+                    from {
+                        opacity: 0;
+                        transform: translateY(20px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+                
+                .fade-in {
+                    animation: fadeInUp 0.5s ease-out;
+                }
+                
+                /* Scrollbar personnalisée */
+                .sidebar::-webkit-scrollbar {
+                    width: 6px;
+                }
+                
+                .sidebar::-webkit-scrollbar-track {
+                    background: transparent;
+                }
+                
+                .sidebar::-webkit-scrollbar-thumb {
+                    background: var(--border-color);
+                    border-radius: 3px;
+                }
+                
+                .sidebar::-webkit-scrollbar-thumb:hover {
+                    background: var(--text-muted);
+                }
+                
+                /* Classes utilitaires pour le responsive */
+                .responsive-container {
+                    width: 100%;
+                    max-width: 100%;
+                    box-sizing: border-box;
+                    padding-left: 1.5rem;
+                    padding-right: 1.5rem;
+                }
+                
+                .responsive-padding {
+                    padding: 1.5rem;
+                }
+                
+                @media (max-width: 768px) {
+                    .responsive-container {
+                        padding-left: 1rem;
+                        padding-right: 1rem;
+                    }
+                    
+                    .responsive-padding {
+                        padding: 1rem;
+                    }
+                }
+                
+                @media (max-width: 576px) {
+                    .responsive-container {
+                        padding-left: 0.75rem;
+                        padding-right: 0.75rem;
+                    }
+                    
+                    .responsive-padding {
+                        padding: 0.75rem;
+                    }
+                }
+                
+                /* Correction globale pour éviter les débordements */
+                @media (max-width: 1200px) {
+                    .app-wrapper.no-sidebar .content-area,
+                    .app-wrapper.no-sidebar footer,
+                    .app-wrapper.no-sidebar section,
+                    .app-wrapper.no-sidebar article {
+                        max-width: 100% !important;
+                        padding-left: 1.5rem !important;
+                        padding-right: 1.5rem !important;
+                    }
+                }
+                
+                /* Styles responsive pour les articles et commentaires */
+                @media (max-width: 768px) {
+                    article[style*="padding: 3.5rem"] {
+                        padding: 1.5rem !important;
+                    }
+                    
+                    article h1[style*="font-size: 2.5rem"] {
+                        font-size: 1.75rem !important;
+                    }
+                    
+                    article div[style*="font-size: 1.25rem"] {
+                        font-size: 1rem !important;
+                    }
+                    
+                    section[style*="padding: 2.5rem"] {
+                        padding: 1.5rem !important;
+                    }
+                    
+                    section h3[style*="font-size: 1.75rem"] {
+                        font-size: 1.5rem !important;
+                    }
+                    
+                    div[style*="padding: 1.5rem"] {
+                        padding: 1rem !important;
+                    }
+                    
+                    div[style*="padding-left: 3.5rem"] {
+                        padding-left: 0 !important;
+                        margin-top: 0.75rem !important;
+                    }
+                    
+                    div[style*="display: flex; align-items: center; gap: 1rem"][style*="margin-bottom: 0.75rem"] {
+                        flex-direction: column;
+                        align-items: flex-start;
+                    }
+                    
+                    div[style*="width: 48px; height: 48px"][style*="border-radius: 50%"] {
+                        align-self: flex-start;
+                    }
+                    
+                    div[style*="width: 48px; height: 48px"] {
+                        width: 40px !important;
+                        height: 40px !important;
+                        font-size: 0.875rem !important;
+                    }
+                    
+                    div[style*="height: 450px"] {
+                        height: 250px !important;
+                    }
+                    
+                    .btn-sm {
+                        width: 100%;
+                    }
+                    
+                    div[style*="display: flex; align-items: center; gap: 1rem"][style*="margin-bottom: 0.75rem"] {
+                        flex-wrap: wrap;
+                    }
+                    
+                    div[style*="flex: 1"] {
+                        min-width: 0;
+                        flex-basis: auto;
+                    }
+                    
+                    /* Correction spécifique pour la page de profil sur mobile */
+                    div[style*="display: flex; gap: 3rem"] {
+                        flex-direction: column;
+                        gap: 1.5rem !important;
+                    }
+                    
+                    div[style*="display: flex; gap: 3rem"] > div[style*="flex: 1"] {
+                        width: 100%;
+                        min-width: 0;
+                    }
+                    
+                    /* Empêcher la coupure excessive du texte dans la page de profil */
+                    div[style*="display: flex; gap: 3rem"] p,
+                    div[style*="display: flex; gap: 3rem"] span,
+                    div[style*="display: flex; gap: 3rem"] h2 {
+                        word-break: normal !important;
+                        white-space: normal !important;
+                        overflow-wrap: break-word !important;
+                    }
+                    
+                    /* Correction pour les statistiques (Articles, Commentaires) */
+                    div[style*="display: flex; gap: 2rem"] {
+                        flex-wrap: wrap;
+                        gap: 1rem !important;
+                    }
+                    
+                    div[style*="display: flex; gap: 2rem"] > div {
+                        min-width: 80px;
+                    }
+                    
+                    div[style*="display: flex; gap: 2rem"] span,
+                    div[style*="display: flex; gap: 2rem"] p {
+                        word-break: normal !important;
+                        white-space: normal !important;
+                    }
+                    
+                    .comment-actions {
+                        flex-direction: column !important;
+                        width: 100%;
+                        margin-top: 0.75rem;
+                    }
+                    
+                    .comment-actions form {
+                        width: 100%;
+                        min-width: auto;
+                    }
+                    
+                    p[style*="padding-left: 3.5rem"] {
+                        padding-left: 0 !important;
+                    }
+                    
+                    /* Correction pour tous les éléments avec padding fixe */
+                    *[style*="padding: 3.5rem"],
+                    *[style*="padding: 2.5rem"],
+                    *[style*="padding: 6rem"] {
+                        padding-left: 1.5rem !important;
+                        padding-right: 1.5rem !important;
+                    }
+                    
+                    *[style*="padding: 1.5rem"] {
+                        padding: 1rem !important;
+                    }
+                }
+                
+                @media (max-width: 576px) {
+                    article[style*="padding: 3.5rem"] {
+                        padding: 1rem !important;
+                    }
+                    
+                    article h1[style*="font-size: 2.5rem"] {
+                        font-size: 1.5rem !important;
+                    }
+                    
+                    article div[style*="font-size: 1.25rem"] {
+                        font-size: 0.9375rem !important;
+                    }
+                    
+                    section[style*="padding: 2.5rem"] {
+                        padding: 1rem !important;
+                    }
+                    
+                    section h3[style*="font-size: 1.75rem"] {
+                        font-size: 1.25rem !important;
+                    }
+                    
+                    div[style*="padding: 1.5rem"] {
+                        padding: 0.75rem !important;
+                    }
+                    
+                    div[style*="height: 450px"] {
+                        height: 200px !important;
+                    }
+                    
+                    header[class="mb-5"] h1[style*="font-size: 2.5rem"] {
+                        font-size: 1.75rem !important;
+                    }
+                    
+                    div[style*="display: flex; gap: 0.75rem"][style*="align-items: center"] {
+                        flex-direction: column !important;
+                        align-items: flex-start !important;
+                    }
+                    
+                    div[style*="min-width: 100px"] {
+                        min-width: auto !important;
+                        width: 100%;
+                    }
+                    
+                    div[style*="min-width: 250px"] {
+                        min-width: auto !important;
+                        width: 100%;
+                    }
+                    
+                    div[style*="min-width: 200px"] {
+                        min-width: auto !important;
+                        width: 100%;
+                    }
+                    
+                    div[style*="max-width: 500px"],
+                    div[style*="max-width: 600px"],
+                    div[style*="max-width: 800px"] {
+                        max-width: 100% !important;
+                        padding: 0 1rem;
+                    }
+                    
+                    div[style*="padding: 6rem 2rem"] {
+                        padding: 3rem 1.5rem !important;
+                    }
+                    
+                    h1[style*="font-size: 3rem"] {
+                        font-size: 2rem !important;
+                    }
+                    
+                    div[style*="padding: 2.5rem"] {
+                        padding: 1.5rem !important;
+                    }
+                    
+                    h2[style*="font-size: 1.5rem"] {
+                        font-size: 1.25rem !important;
+                    }
+                    
+                    .row.g-4 {
+                        margin-left: 0 !important;
+                        margin-right: 0 !important;
+                    }
+                    
+                    .row.g-4 > * {
+                        padding-left: 0.75rem !important;
+                        padding-right: 0.75rem !important;
+                    }
+                }
+                
+                /* Amélioration responsive pour les tableaux admin */
+                @media (max-width: 768px) {
+                    .table-responsive {
+                        display: block;
+                        width: 100%;
+                        overflow-x: auto;
+                        -webkit-overflow-scrolling: touch;
+                    }
+                    
+                    table {
+                        font-size: 0.875rem;
+                    }
+                    
+                    .table td,
+                    .table th {
+                        padding: 0.5rem;
+                        white-space: nowrap;
+                    }
+                }
+                
+                /* Responsive pour les boutons */
+                @media (max-width: 576px) {
+                    .btn {
+                        width: 100%;
+                        margin-bottom: 0.5rem;
+                    }
+                    
+                    .btn:last-child {
+                        margin-bottom: 0;
+                    }
+                    
+                    .btn-group {
+                        flex-direction: column;
+                        width: 100%;
+                    }
+                    
+                    .btn-group .btn {
+                        width: 100%;
+                        border-radius: 0.25rem !important;
+                    }
+                    
+                    /* Commentaires responsive */
+                    div[style*="display: flex; align-items: center; gap: 1rem"][style*="margin-bottom: 0.75rem"] {
+                        flex-wrap: wrap;
+                    }
+                    
+                    div[style*="display: flex; gap: 0.5rem"] {
+                        flex-wrap: wrap;
+                    }
+                    
+                    .comment-actions {
+                        flex-direction: column !important;
+                        width: 100%;
+                        margin-top: 0.75rem;
+                    }
+                    
+                    .comment-actions form {
+                        width: 100%;
+                        min-width: auto;
+                    }
+                    
+                    div[style*="flex: 1"] {
+                        flex-basis: 100%;
+                        min-width: 0;
+                    }
+                    
+                    /* Formulaires responsive */
+                    form[style*="display: grid"] {
+                        grid-template-columns: 1fr !important;
+                    }
+                    
+                    div[style*="display: flex; gap: 0.75rem"][style*="align-items: center"] {
+                        flex-direction: column !important;
+                        align-items: flex-start !important;
+                    }
+                    
+                    div[style*="flex: 1; display: flex"] {
+                        flex-direction: column !important;
+                        width: 100%;
+                    }
+                    
+                    div[style*="flex: 1; display: flex"] input,
+                    div[style*="flex: 1; display: flex"] button {
+                        width: 100%;
+                    }
+                }
+            </style>
         {% endblock %}
 
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    // Fermer le menu admin quand on clique sur un lien
+                    const sidebarLinks = document.querySelectorAll('#sidebar .nav-link');
+                    sidebarLinks.forEach(function(link) {
+                        link.addEventListener('click', function() {
+                            const checkbox = document.getElementById('mobileMenuToggle');
+                            if (checkbox) {
+                                checkbox.checked = false;
+                            }
+                        });
+                    });
+                    
+                    // Fermer le menu user quand on clique sur un lien
+                    const navLinks = document.querySelectorAll('#navbarNav .nav-link');
+                    navLinks.forEach(function(link) {
+                        link.addEventListener('click', function() {
+                            const checkbox = document.getElementById('navbarBurgerToggle');
+                            if (checkbox) {
+                                checkbox.checked = false;
+                            }
+                        });
+                    });
+                    
+                    
+                    // Toggle admin dropdown
+                    const adminToggle = document.getElementById('adminToggle');
+                    const adminDropdown = document.getElementById('adminDropdown');
+                    
+                    if (adminToggle && adminDropdown) {
+                        adminToggle.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            adminDropdown.classList.toggle('open');
+                        });
+                        
+                        // Close on outside click
+                        document.addEventListener('click', function(e) {
+                            if (!adminDropdown.contains(e.target) && !adminToggle.contains(e.target)) {
+                                adminDropdown.classList.remove('open');
+                            }
+                        });
+                    }
+                });
+            </script>
         {% endblock %}
     </head>
     <body>
-        {% block body %}{% endblock %}
+        {% if not is_granted('ROLE_ADMIN') %}
+            <!-- Layout avec navbar normale pour les utilisateurs -->
+            <div class="app-wrapper no-sidebar">
+                <!-- Navbar normale -->
+                <nav class="navbar-normal">
+                    <div class="navbar-container">
+                        <a href="{{ path('app_home') }}" class="navbar-brand">
+                            <i class="bi bi-journal-text"></i> abdelhadi Blog
+                        </a>
+                        <input type="checkbox" id="navbarBurgerToggle" class="burger-checkbox" aria-label="Menu">
+                        <label for="navbarBurgerToggle" class="navbar-burger" id="navbarBurger" aria-label="Menu">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </label>
+                        <nav class="navbar-nav" id="navbarNav">
+                            <a class="nav-link {{ app.request.attributes.get('_route') == 'app_home' ? 'active' }}" href="{{ path('app_home') }}">
+                                Accueil
+                            </a>
+                            <a class="nav-link {{ 'app_post' in app.request.attributes.get('_route') and 'admin' not in app.request.attributes.get('_route') ? 'active' }}" href="{{ path('app_post_index') }}">
+                                Articles
+                            </a>
+                            <a class="nav-link" href="https://abdelhadi.blog" target="_blank" rel="noopener noreferrer">
+                                Portfolio
+                            </a>
+                            {% if app.user %}
+                                <a class="nav-link {{ 'app_profile' in app.request.attributes.get('_route') ? 'active' }}" href="{{ path('app_profile') }}">
+                                    Mon Profil
+                                </a>
+                                <a class="nav-link" href="{{ path('app_logout') }}">
+                                    Déconnexion
+                                </a>
+                            {% else %}
+                                <a class="nav-link" href="{{ path('app_login') }}">
+                                    Connexion
+                                </a>
+                                <a class="nav-link" href="{{ path('app_register') }}">
+                                    Inscription
+                                </a>
+                            {% endif %}
+                        </nav>
+                    </div>
+                </nav>
+
+                <!-- Zone principale -->
+                <div class="main-content no-sidebar">
+                    <!-- Contenu principal -->
+                    <main class="content-area">
+                        {% block content %}
+                            {% for label, messages in app.flashes %}
+                                {% for message in messages %}
+                                    <div class="alert alert-{{ label == 'error' ? 'danger' : (label == 'warning' ? 'warning' : 'success') }} alert-dismissible fade show">
+                                        {{ message }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                    </div>
+                                {% endfor %}
+                            {% endfor %}
+                            
+                            {% block body %}{% endblock %}
+                        {% endblock %}
+                    </main>
+
+                    <!-- Footer -->
+                    <footer>
+                        <p class="mb-0">
+                            &copy; {{ "now"|date("Y") }} abdelhadi Blog. Tous droits réservés. | 
+                            <a href="https://abdelhadi.blog" target="_blank" rel="noopener noreferrer" style="color: #4a4a4a; text-decoration: none;">Regarder mon portfolio</a>
+                        </p>
+                    </footer>
+                </div>
+            </div>
+        {% else %}
+            <!-- Layout avec sidebar pour les admins -->
+            <div class="app-wrapper">
+                <!-- Sidebar latérale -->
+                <aside class="sidebar" id="sidebar">
+                    <div class="sidebar-header">
+                        <h1>
+                            <i class="bi bi-journal-text"></i> abdelhadi Blog
+                        </h1>
+                    </div>
+                    <nav class="sidebar-nav">
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link {{ app.request.attributes.get('_route') == 'app_home' ? 'active' }}" href="{{ path('app_home') }}">
+                                    <i class="bi bi-house-door"></i>
+                                    <span>Accueil</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ 'app_post' in app.request.attributes.get('_route') and 'admin' not in app.request.attributes.get('_route') ? 'active' }}" href="{{ path('app_post_index') }}">
+                                    <i class="bi bi-journal-text"></i>
+                                    <span>Articles</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <hr style="margin: 1rem 0; border-color: #e2e8f0;">
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ 'app_admin' in app.request.attributes.get('_route') ? 'active' }}" href="{{ path('app_admin_dashboard') }}">
+                                    <i class="bi bi-speedometer2"></i>
+                                    <span>Tableau de bord</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ 'app_post_admin' in app.request.attributes.get('_route') ? 'active' }}" href="{{ path('app_post_admin_index') }}">
+                                    <i class="bi bi-file-text"></i>
+                                    <span>Gestion Articles</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ 'app_category_admin' in app.request.attributes.get('_route') ? 'active' }}" href="{{ path('app_category_admin_index') }}">
+                                    <i class="bi bi-tags"></i>
+                                    <span>Catégories</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ 'app_user_admin' in app.request.attributes.get('_route') ? 'active' }}" href="{{ path('app_user_admin_index') }}">
+                                    <i class="bi bi-people"></i>
+                                    <span>Utilisateurs</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ 'app_comment_admin' in app.request.attributes.get('_route') ? 'active' }}" href="{{ path('app_comment_admin_index') }}">
+                                    <i class="bi bi-chat-dots"></i>
+                                    <span>Commentaires</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <hr style="margin: 1rem 0; border-color: #e2e8f0;">
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="https://abdelhadi.blog" target="_blank" rel="noopener noreferrer">
+                                    <i class="bi bi-briefcase"></i>
+                                    <span>Portfolio</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ 'app_profile' in app.request.attributes.get('_route') ? 'active' }}" href="{{ path('app_profile') }}">
+                                    <i class="bi bi-person"></i>
+                                    <span>Mon Profil</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <!-- Checkbox pour le menu burger admin (placé avant main-content pour le sélecteur CSS) -->
+                <input type="checkbox" id="mobileMenuToggle" class="burger-checkbox" aria-label="Menu">
+                <label for="mobileMenuToggle" class="overlay-close"></label>
+
+                <!-- Zone principale -->
+                <div class="main-content">
+                    <!-- Header fixe -->
+                    <header class="top-header">
+                        <div class="top-header-content">
+                            <label for="mobileMenuToggle" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </label>
+                            <div class="user-menu">
+                                {% if app.user %}
+                                    <a href="{{ path('app_profile') }}">
+                                        <i class="bi bi-person"></i> Profil
+                                    </a>
+                                    <a href="{{ path('app_logout') }}">
+                                        <i class="bi bi-box-arrow-right"></i> Déconnexion
+                                    </a>
+                                {% else %}
+                                    <a href="{{ path('app_login') }}">
+                                        <i class="bi bi-box-arrow-in-right"></i> Connexion
+                                    </a>
+                                    <a href="{{ path('app_register') }}">
+                                        <i class="bi bi-person-plus"></i> Inscription
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </header>
+
+                    <!-- Contenu principal -->
+                    <main class="content-area">
+                        {{ block('content') }}
+                    </main>
+
+                    <!-- Footer -->
+                    <footer>
+                        <p class="mb-0">
+                            &copy; {{ "now"|date("Y") }} abdelhadi Blog. Tous droits réservés. | 
+                            <a href="https://abdelhadi.blog" target="_blank" rel="noopener noreferrer" style="color: #4a4a4a; text-decoration: none;">Regarder mon portfolio</a>
+                        </p>
+                    </footer>
+                </div>
+            </div>
+        {% endif %}
     </body>
 </html>

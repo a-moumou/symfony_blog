@@ -1,0 +1,14 @@
+nelmio_api_doc:
+    type_info: true
+    documentation:
+        info:
+            title: abdelhadi Blog API
+            description: API documentation for abdelhadi Blog
+            version: 1.0.0
+        servers:
+            - url: http://127.0.0.1:8000
+              description: Local development server
+    areas:
+        default:
+            path_patterns:
+                - ^/api(?!/doc)

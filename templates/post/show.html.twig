@@ -1,0 +1,130 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ post.title }} - abdelhadi Blog{% endblock %}
+
+{% block body %}
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+        <li class="breadcrumb-item"><a href="{{ path('app_post_index') }}">Articles</a></li>
+        <li class="breadcrumb-item active">{{ post.title|length > 40 ? post.title|slice(0, 40) ~ '...' : post.title }}</li>
+    </ol>
+</nav>
+
+<article class="fade-in" style="background: #ffffff; overflow: hidden; border: 1px solid #e5e5e5; margin-bottom: 2rem; max-width: 100%; word-wrap: break-word; overflow-wrap: break-word;">
+    {% if post.picture %}
+        <div style="width: 100%; height: 450px; overflow: hidden; position: relative;">
+            <img src="{{ post.picture }}" alt="{{ post.title }}" style="width: 100%; height: 100%; object-fit: cover;">
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 100px; background: rgba(0,0,0,0.3);"></div>
+        </div>
+    {% endif %}
+    
+    <div class="responsive-padding" style="padding: 3.5rem; max-width: 100%; box-sizing: border-box;">
+        <div style="display: flex; gap: 0.75rem; margin-bottom: 2rem; flex-wrap: wrap;">
+            {% if post.category %}
+                <span class="badge badge-secondary">{{ post.category.name }}</span>
+            {% endif %}
+            <span class="badge badge-primary">
+                <i class="bi bi-calendar3"></i> {{ (post.publishedAt ?? post.createdAt)|date('d/m/Y à H:i') }}
+            </span>
+            {% if post.author %}
+                <span class="badge badge-secondary">
+                    <i class="bi bi-person"></i> {{ post.author.getDisplayName() }}
+                </span>
+            {% endif %}
+        </div>
+        
+        <h1 style="font-size: 2.5rem; font-weight: 300; margin-bottom: 2rem; line-height: 1.3; color: #000000; letter-spacing: -0.02em;">
+            {{ post.title }}
+        </h1>
+        
+        <div style="font-size: 1.125rem; line-height: 1.8; color: var(--text-secondary); word-wrap: break-word; overflow-wrap: break-word; word-break: break-word; max-width: 100%; text-align: left;">
+            {{ post.content|nl2br }}
+        </div>
+        
+        <div style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid var(--border-color);">
+            <a href="{{ path('app_post_index') }}" class="btn btn-secondary">
+                <i class="bi bi-arrow-left me-2"></i>Retour aux articles
+            </a>
+        </div>
+    </div>
+</article>
+
+<!-- Section Commentaires -->
+<section class="fade-in responsive-padding" style="background: #ffffff; border: 1px solid #e5e5e5; padding: 2.5rem; max-width: 100%; box-sizing: border-box; overflow-x: hidden;">
+    <h3 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 2rem; color: var(--text-primary); display: flex; align-items: center; gap: 0.75rem;">
+        <span style="width: 2px; height: 32px; background: #000000;"></span>
+        <span>Commentaires</span>
+        <span class="badge badge-primary">{{ post.comments|filter(c => c.status == 'approved')|length }}</span>
+    </h3>
+    
+    <div style="margin-bottom: 2rem;">
+        {% for comment in post.comments %}
+            {% if comment.isApproved or (is_granted('ROLE_ADMIN') and comment.status == 'pending') %}
+                <div style="padding: 1.5rem; border-bottom: 1px solid #e2e8f0; margin-bottom: 1rem; {% if comment.status == 'pending' %}background: #fffbf0; border-left: 3px solid #ffc107;{% endif %}">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem;">
+                    <div style="width: 48px; height: 48px; border-radius: 50%; background: #000000; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 300; font-size: 1rem;">
+                        {{ comment.author ? comment.author.getDisplayName()|slice(0, 1)|upper : 'A' }}
+                    </div>
+                        <div style="flex: 1;">
+                            <strong style="color: #1a202c;">{{ comment.author ? comment.author.getDisplayName() : 'Anonyme' }}</strong>
+                            <span style="color: #718096; font-size: 0.875rem; margin-left: 0.5rem;">
+                                {{ comment.createdAt|date('d/m/Y à H:i') }}
+                            </span>
+                            {% if comment.status == 'pending' and is_granted('ROLE_ADMIN') %}
+                                <span class="badge badge-warning" style="margin-left: 0.5rem;">En attente</span>
+                            {% endif %}
+                        </div>
+                        {% if comment.status == 'pending' and is_granted('ROLE_ADMIN') %}
+                            <div class="comment-actions" style="display: flex; gap: 0.5rem;">
+                                <form method="post" action="{{ path('app_comment_approve', {'id': comment.id}) }}" style="margin: 0; flex: 1;">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('approve' ~ comment.id) }}">
+                                    <button type="submit" class="btn btn-sm btn-success" style="padding: 0.25rem 0.75rem; font-size: 0.875rem; width: 100%;">
+                                        <i class="bi bi-check-circle"></i> Valider
+                                    </button>
+                                </form>
+                                <form method="post" action="{{ path('app_comment_reject', {'id': comment.id}) }}" style="margin: 0; flex: 1;">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('reject' ~ comment.id) }}">
+                                    <button type="submit" class="btn btn-sm btn-danger" style="padding: 0.25rem 0.75rem; font-size: 0.875rem; width: 100%;">
+                                        <i class="bi bi-x-circle"></i> Refuser
+                                    </button>
+                                </form>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <p style="color: #4a5568; margin: 0; padding-left: 3.5rem; line-height: 1.7; word-wrap: break-word; overflow-wrap: break-word; word-break: break-word; max-width: 100%; text-align: left;">
+                        {{ comment.content|nl2br }}
+                    </p>
+                </div>
+            {% endif %}
+        {% else %}
+            <div style="text-align: center; padding: 3rem; color: #718096;">
+                <i class="bi bi-chat-dots" style="font-size: 3rem; color: #cbd5e0; margin-bottom: 1rem;"></i>
+                <p>Aucun commentaire pour le moment.</p>
+            </div>
+        {% endfor %}
+    </div>
+    
+    {% if is_granted('ROLE_USER') and commentForm is defined and commentForm %}
+        <div style="padding-top: 2rem; border-top: 1px solid #e2e8f0;">
+            <h4 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 1rem; color: #1a202c;">Ajouter un commentaire</h4>
+            {{ form_start(commentForm) }}
+            <div style="margin-bottom: 1rem;">
+                {{ form_widget(commentForm.content, {'attr': {'class': 'form-control', 'rows': 4, 'placeholder': 'Votre commentaire...'}}) }}
+            </div>
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-send me-2"></i>Publier le commentaire
+            </button>
+            {{ form_end(commentForm) }}
+        </div>
+    {% else %}
+        <div style="padding: 1.5rem; background: #f7fafc; border-radius: 0.5rem; text-align: center;">
+            <p style="color: #718096; margin: 0;">
+                <a href="{{ path('app_login') }}" style="color: #667eea; text-decoration: none; font-weight: 500;">
+                    Connectez-vous
+                </a> pour laisser un commentaire.
+            </p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier la catégorie - Admin{% endblock %}
+
+{% block body %}
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ path('app_admin_dashboard') }}">Admin</a></li>
+        <li class="breadcrumb-item"><a href="{{ path('app_category_admin_index') }}">Catégories</a></li>
+        <li class="breadcrumb-item active">Modifier</li>
+    </ol>
+</nav>
+
+<header class="mb-4">
+    <h1 style="font-size: 2.5rem; font-weight: 300; color: #000000; letter-spacing: -0.02em;">Modifier la catégorie</h1>
+</header>
+
+<section>
+    <div style="background: #ffffff; border: 1px solid #e5e5e5; padding: 3rem;">
+        {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a href="{{ path('app_category_admin_index') }}" class="btn btn-secondary">Annuler</a>
+        </div>
+        {{ form_end(form) }}
+    </div>
+</section>
+{% endblock %}

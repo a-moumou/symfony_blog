@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier le commentaire - Admin{% endblock %}
+
+{% block body %}
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ path('app_admin_dashboard') }}">Admin</a></li>
+        <li class="breadcrumb-item"><a href="{{ path('app_comment_admin_index') }}">Commentaires</a></li>
+        <li class="breadcrumb-item active">Modifier</li>
+    </ol>
+</nav>
+
+<header class="mb-4">
+    <h1 style="font-size: 2.5rem; font-weight: 300; color: #000000; letter-spacing: -0.02em;">Modifier le commentaire</h1>
+</header>
+
+<section>
+    <div style="background: #ffffff; border: 1px solid #e5e5e5; padding: 3rem;">
+        <div style="background: #f7fafc; border-radius: 0.5rem; padding: 1rem; margin-bottom: 1.5rem;">
+            <p style="margin: 0; color: #718096; font-size: 0.875rem;">
+                <strong>Article :</strong> 
+                <a href="{{ path('app_post_show', {'id': comment.post.id}) }}" style="color: #667eea; text-decoration: none;">
+                    {{ comment.post.title }}
+                </a>
+            </p>
+            <p style="margin: 0.5rem 0 0 0; color: #718096; font-size: 0.875rem;">
+                <strong>Auteur :</strong> {{ comment.author ? comment.author.getDisplayName() : '—' }} — 
+                {{ comment.createdAt|date('d/m/Y H:i') }}
+            </p>
+        </div>
+        
+        {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a href="{{ path('app_comment_admin_index') }}" class="btn btn-secondary">Annuler</a>
+        </div>
+        {{ form_end(form) }}
+    </div>
+</section>
+{% endblock %}

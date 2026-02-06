@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Erreur {{ status_code }} - abdelhadi Blog{% endblock %}
+
+{% block body %}
+<div style="max-width: 800px; margin: 0 auto; padding: 3rem 1.5rem; min-height: 60vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+    <div style="margin-bottom: 2rem;">
+        <div style="font-size: 8rem; font-weight: 300; color: #000000; line-height: 1; margin-bottom: 1rem;">
+            {{ status_code }}
+        </div>
+        <h1 style="font-size: 2rem; font-weight: 300; color: #000000; margin-bottom: 1rem; letter-spacing: -0.02em;">
+            {{ status_text }}
+        </h1>
+        <p style="color: #4a4a4a; font-size: 1rem; font-weight: 300; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">
+            {% if status_code == 404 %}
+                Désolé, la page que vous recherchez n'existe pas ou a été déplacée.
+            {% elseif status_code == 403 %}
+                Vous n'avez pas les permissions nécessaires pour accéder à cette page.
+            {% elseif status_code == 500 %}
+                Une erreur interne s'est produite. Veuillez réessayer plus tard.
+            {% else %}
+                Une erreur s'est produite. Veuillez réessayer plus tard.
+            {% endif %}
+        </p>
+    </div>
+    
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+        <a href="{{ path('app_home') }}" class="btn btn-primary" style="text-decoration: none;">
+            <i class="bi bi-house-door me-2"></i>Retour à l'accueil
+        </a>
+        {% if status_code == 404 %}
+            <a href="{{ path('app_post_index') }}" class="btn btn-secondary" style="text-decoration: none;">
+                <i class="bi bi-journal-text me-2"></i>Voir les articles
+            </a>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    @media (max-width: 768px) {
+        div[style*="font-size: 8rem"] {
+            font-size: 5rem !important;
+        }
+        h1[style*="font-size: 2rem"] {
+            font-size: 1.5rem !important;
+        }
+        div[style*="padding: 3rem"] {
+            padding: 2rem 1rem !important;
+        }
+    }
+</style>
+{% endblock %}

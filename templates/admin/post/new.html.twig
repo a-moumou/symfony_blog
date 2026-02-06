@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvel article - Admin{% endblock %}
+
+{% block body %}
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ path('app_admin_dashboard') }}">Admin</a></li>
+        <li class="breadcrumb-item"><a href="{{ path('app_post_admin_index') }}">Articles</a></li>
+        <li class="breadcrumb-item active">Nouvel article</li>
+    </ol>
+</nav>
+
+<header class="mb-5 fade-in">
+    <h1 style="font-size: 2.5rem; font-weight: 300; color: #000000; letter-spacing: -0.02em;">Nouvel article</h1>
+</header>
+
+<section class="fade-in">
+    <div style="background: #ffffff; border: 1px solid #e5e5e5; padding: 3rem;">
+        {{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+        <div style="display: grid; gap: 1.5rem;">
+            {{ form_row(form.title) }}
+            {{ form_row(form.content) }}
+            {{ form_row(form.category) }}
+            <div>
+                {{ form_label(form.pictureFile) }}
+                {{ form_widget(form.pictureFile) }}
+                {{ form_errors(form.pictureFile) }}
+                <small style="color: #8b8b8b; font-size: 0.75rem; margin-top: 0.25rem; display: block;">Formats acceptés : JPEG, PNG, GIF, WebP (max 10Mo)</small>
+            </div>
+        </div>
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary">Créer</button>
+            <a href="{{ path('app_post_admin_index') }}" class="btn btn-secondary">Annuler</a>
+        </div>
+        {{ form_end(form) }}
+    </div>
+</section>
+{% endblock %}

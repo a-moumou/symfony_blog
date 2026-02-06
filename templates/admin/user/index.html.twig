@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Utilisateurs - Admin{% endblock %}
+
+{% block body %}
+<header class="mb-5 fade-in">
+    <h1 style="font-size: 2.5rem; font-weight: 300; margin-bottom: 0.75rem; color: #000000; letter-spacing: -0.02em;">Utilisateurs</h1>
+    <p style="color: #4a4a4a; font-size: 1rem; font-weight: 300;">Liste des comptes et gestion (activer/désactiver, rôles)</p>
+</header>
+
+{% if users|length > 0 %}
+    <section>
+        <div class="table-wrapper">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Email</th>
+                        <th>Nom</th>
+                        <th>Rôles</th>
+                        <th>Actif</th>
+                        <th>Inscrit le</th>
+                        <th style="text-align: right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                        <tr>
+                            <td style="font-weight: 600; color: #667eea;">#{{ user.id }}</td>
+                            <td style="font-weight: 500;">{{ user.email }}</td>
+                            <td>{{ user.getDisplayName() }}</td>
+                            <td>
+                                {% for role in user.roles %}
+                                    <span class="badge {{ role == 'ROLE_ADMIN' ? 'badge-danger' : 'badge-primary' }}" style="margin-right: 0.25rem;">
+                                        {{ role }}
+                                    </span>
+                                {% endfor %}
+                            </td>
+                            <td>
+                                {% if user.isActive %}
+                                    <span class="badge badge-success">Oui</span>
+                                {% else %}
+                                    <span class="badge badge-secondary">Non</span>
+                                {% endif %}
+                            </td>
+                            <td style="color: #718096;">{{ user.createdAt|date('d/m/Y') }}</td>
+                            <td style="text-align: right;">
+                                <a href="{{ path('app_user_admin_edit', {'id': user.id}) }}" class="btn btn-warning" style="padding: 0.375rem 0.75rem; font-size: 0.875rem;">
+                                    <i class="bi bi-pencil me-1"></i>Modifier
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% else %}
+    <section>
+        <div style="background: #ffffff; padding: 4rem 2rem; text-align: center; border: 1px solid #e5e5e5;">
+            <i class="bi bi-people" style="font-size: 4rem; color: #8b8b8b; margin-bottom: 1rem;"></i>
+            <h3 style="color: var(--text-primary); margin-bottom: 0.5rem; font-weight: 600;">Aucun utilisateur</h3>
+            <p style="color: #718096;">Aucun utilisateur enregistré.</p>
+        </div>
+    </section>
+{% endif %}
+{% endblock %}
